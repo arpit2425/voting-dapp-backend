@@ -15,9 +15,9 @@ describe("voting_backend (skip-local-validator)", () => {
     let candidatePda2: anchor.web3.PublicKey;
 
   const pollId = new anchor.BN(1);
-  const candidateName = "Alice";
-   const candidateName2 = "Bob";
-  const pollDescription = "Best programming language?";
+  const candidateName = "Golang";
+   const candidateName2 = "Rust";
+  const pollDescription = "Vote for your favorite programming language?";
   const pollStart = new anchor.BN(Date.now());
   const pollEnd = new anchor.BN(Date.now() + 1000 * 60 * 60);
 

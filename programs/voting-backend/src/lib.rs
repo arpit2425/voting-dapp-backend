@@ -8,23 +8,26 @@ pub mod voting_backend {
     pub fn initialize_poll(ctx: Context<InitializePoll>, poll_id: u64, description: String, poll_start: u64, poll_end: u64)->Result<()>{
         let poll=&mut ctx.accounts.poll;
         poll.poll_id=poll_id;
-        poll.description=description;
+        poll.description=description.clone();
         poll.poll_start=poll_start;
         poll.poll_end=poll_end;
         poll.candidate_amount=0;
+        msg!("Poll initialized with poll_id: {}, description: {}, poll_start: {}, poll_end: {}", poll_id, description, poll_start, poll_end);
         Ok(())
     }
     pub fn initialize_candidate(ctx: Context<InitializeCandidate>,candidate_name:String,poll_id:u64)->Result<()>{
         let candidate=&mut ctx.accounts.candidate;
-        candidate.candidate_name=candidate_name;
+        candidate.candidate_name=candidate_name.clone();
         let poll=&mut ctx.accounts.poll;
         poll.candidate_amount+=1;
         candidate.vote_amount=0;
+        msg!("Candidate initialized with candidate_name: {}, poll_id: {}", candidate_name, poll_id);
         Ok(())
     }
     pub fn vote(ctx: Context<Vote>,_candidate_name:String,_poll_id:u64)->Result<()>{
         let candidate=&mut ctx.accounts.candidate;
         candidate.vote_amount+=1;
+        msg!("Vote counted for candidate: {}, poll_id: {}", _candidate_name, _poll_id);
         Ok(())
     }
 

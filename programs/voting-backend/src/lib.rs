@@ -27,7 +27,8 @@ pub struct InitializePoll<'info>{
         init,
         space=8+Poll::INIT_SPACE,
         payer=signer,
-        seeds=[b"poll", signer.key().as_ref(),_poll_id.to_le_bytes().as_ref()],
+        // seeds=[b"poll",_poll_id.to_le_bytes().as_ref()],
+        seeds=[_poll_id.to_le_bytes().as_ref()],
         bump
     )]
     pub poll: Account<'info, Poll>,
